@@ -1,4 +1,5 @@
 """Draw a digit and let the CNN guess it.  Run:  python app.py"""
+import os
 from pathlib import Path
 
 import gradio as gr
@@ -55,4 +56,10 @@ with gr.Blocks(title="Handwritten digit classifier") as demo:
     predict_btn.click(predict, inputs=sketch, outputs=[label, preview])
 
 if __name__ == "__main__":
-    demo.launch()
+    # On Render the host sets PORT and the app must listen on all addresses.
+    # Locally PORT is not set, so the app stays on http://127.0.0.1:7860.
+    port = os.environ.get("PORT")
+    demo.launch(
+        server_name="0.0.0.0" if port else None,
+        server_port=int(port) if port else None,
+    )

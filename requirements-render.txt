@@ -1,0 +1,8 @@
+# Only what app.py needs, for the Render deployment.
+# The extra index provides the CPU-only PyTorch build; without it, Linux
+# servers download the much larger GPU build.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+gradio==6.33.0
+numpy==2.5.5
+pillow==13.0.0
